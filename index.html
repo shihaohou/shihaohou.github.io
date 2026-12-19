@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shihao Hou</title>
+<style>
+  /* 整体风格与原模板一致：白底、800px 居中单栏、Verdana 正文、Helvetica 标题、蓝色链接悬停变橙 */
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; min-width: 0; }
+  html, body { background: #fff; color: #000; }
+  body { margin: 0; font: 15px/1.35 'Lato', Verdana, Helvetica, sans-serif; overflow-x: clip; }
+  a { color: #1772d0; text-decoration: none; }
+  a:hover, a:focus { color: #f09228; }
+  a:focus-visible { outline: 2px solid #f09228; outline-offset: 2px; }
+  img { max-width: 100%; }
+  main { max-width: 816px; margin: 0 auto; padding: 26px 16px 24px; }
+  h1, h2 { font-family: Helvetica, Arial, sans-serif; }
+  h2 { font-size: 22.5px; line-height: 1.2; margin: 26px 0 16px; }
+  ul { margin: 15px 0; padding-left: 40px; }
+  li + li { margin-top: 15px; }
+
+  /* 顶部：左边姓名 + 链接，右边圆形头像 */
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .intro h1 { font-size: 32px; line-height: 1.15; margin: 0 0 34px; }
+  .links { margin: 0; font: 18px/1.4 Helvetica, Arial, sans-serif; }
+  .links a { font: 15px 'Lato', Verdana, Helvetica, sans-serif; }
+  .photo { position: relative; flex: none; width: 200px; height: 200px;
+           margin-right: clamp(0px, calc((100vw - 600px) * 0.43), 100px); }
+  .photo img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .photo svg { position: absolute; width: 19%; right: -3%; top: -2%; fill: #4586ed; }
+
+  /* 个人简介 */
+  .bio { font-size: 16px; line-height: 1.4; margin-bottom: 22px; }
+  .bio p { margin: 0 0 10px; }
+
+  /* 论文：左边缩略图（占 25%），右边标题 / 作者 / 链接 */
+  .pubs { display: grid; gap: 17px; padding: 17px; }
+  .pub { display: grid; grid-template-columns: 25% minmax(0, 1fr); gap: 17px; align-items: center; }
+  .pub img { display: block; width: 100%; height: auto; }
+  .title { font-size: 18px; line-height: 1.3; }
+  .authors { color: #777; margin: 3px 0; }
+  .authors a { color: #777; }
+  .authors a:hover, .authors a:focus { color: #f09228; }
+  .me { color: #000; font-weight: bold; }
+  .tag { color: #1772d0; }
+
+  footer { margin-top: 48px; font-size: 13px; color: #999; text-align: right; }
+  footer a { color: #999; }
+  footer a:hover, footer a:focus { color: #f09228; }
+
+  /* 手机：头像放到姓名上方，论文缩略图放到文字上方 */
+  @media (max-width: 600px) {
+    .intro { flex-direction: column-reverse; text-align: center; gap: 18px; }
+    .intro h1 { font-size: 28px; margin-bottom: 14px; }
+    .photo { width: 140px; height: 140px; margin: 0; }
+    .pubs { padding: 4px 0 0; gap: 30px; }
+    .pub { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ========== 顶部：姓名、链接、头像 ========== -->
+  <header class="intro">
+    <div>
+      <h1>Shihao Hou <span lang="zh-CN">(侯世豪)</span></h1>
+      <p class="links">
+        <a href="mailto:shihao.hou@outlook.com" title="shihao.hou@outlook.com">Email</a> &nbsp;/&nbsp;
+        <a href="https://scholar.google.com/citations?user=YR2o2joAAAAJ&amp;hl=en">Google Scholar</a> &nbsp;/&nbsp;
+        <a href="https://github.com/shihaohou">GitHub</a>
+      </p>
+    </div>
+    <!-- 头像：换照片就替换 image/avatar.jpg（正方形最好） -->
+    <div class="photo">
+      <img src="image/avatar.jpg" alt="Shihao Hou" width="200" height="200">
+      <svg aria-hidden="true" viewBox="0 0 50 46">
+        <path d="M4 24Q7 8 12 1Q12 10 4 24ZM16 31Q28 12 38 9Q32 18 16 31ZM23 42Q40 31 49 33Q38 40 23 42Z"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ========== 个人简介 ========== -->
+  <h2>Biography</h2>
+  <div class="bio">
+    <p>
+      Hi👋 I'm Shihao, a third-year master's student at <a href="https://en.xmu.edu.cn/">Xiamen University</a>,
+      where I'm fortunate to be supervised by <a href="https://jasonyanglu.github.io/">Prof. Yang Lu</a>.
+      I'm also a research intern at Kuaishou Technology, working under the wonderful guidance of
+      <a href="https://www.linkedin.com/in/mengyi-liu-b788064a/">Dr. Mengyi Liu</a> and <a href="https://dachen.net/">Prof. Da Chen</a>.
+      My research focuses on the training and optimization of multimodal LLMs, as well as AI agents.
+    </p>
+    <p>
+      I'm especially grateful to my long-term collaborator <a href="https://ckshang.github.io/">Chikai Shang</a> at Xiamen University,
+      whose friendship and shared curiosity make research truly exciting and joyful.
+    </p>
+  </div>
+
+  <!-- ========== 论文 ========== -->
+  <h2>Recent Publications</h2>
+  <div class="pubs">
+
+    <!-- 一篇论文 = 一个 <div class="pub"> 块，复制整块即可新增 -->
+    <div class="pub">
+      <a href="image/papers/swis-method-stacked.png">
+        <img src="image/papers/swis-method-stacked.png" alt="SWIS method, Figure 4. On-policy distillation and evidence distillation." width="1030" height="930">
+      </a>
+      <div>
+        <div class="title">See What I See: On-Policy Distillation of Visual Evidence, Not Just Words</div>
+        <div class="authors">
+          <span class="me">Shihao Hou</span>, HongyunZhou, <a href="https://ckshang.github.io/">Chikai Shang</a>, <a href="https://jasonyanglu.github.io/">Yang Lu</a>, FengXiaoxue, <a href="https://www.linkedin.com/in/mengyi-liu-b788064a/">Mengyi Liu</a>, <a href="https://dachen.net/">Da Chen</a>.
+        </div>
+        <div>
+          <span class="tag">ICLR 2027</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <a href="image/papers/capt.png">
+        <img src="image/papers/capt.png" alt="CAPT prompt training and client clustering." width="1928" height="884">
+      </a>
+      <div>
+        <div class="title">CAPT: Class-Aware Prompt Tuning for Federated Long-Tailed Learning with Vision-Language Model</div>
+        <div class="authors">
+          <span class="me">Shihao Hou</span>, <a href="https://ckshang.github.io/">Chikai Shang</a>, Jiacheng Yang, Xinyi Shang, Shreyank N. Gowda, Yan Yan, <a href="https://jasonyanglu.github.io/">Yang Lu</a>.
+        </div>
+        <div>
+          <span class="tag">ACM MM 2026</span> /
+          <a class="tag" href="https://arxiv.org/pdf/2503.06993">Paper</a> /
+          <a class="tag" href="https://doi.org/10.1145/3767308.3835496">Page</a> /
+          <a class="tag" href="https://github.com/shihaohou/CAPT">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <a href="image/papers/fedpurel.png">
+        <img src="image/papers/fedpurel.png" alt="Overview of the FedPuReL framework." width="1972" height="876">
+      </a>
+      <div>
+        <div class="title">Fine-Tuning Impairs the Balancedness of Foundation Models in Long-tailed Personalized Federated Learning</div>
+        <div class="authors">
+          <span class="me">Shihao Hou</span>, <a href="https://ckshang.github.io/">Chikai Shang</a>, Zhiheng Yang, Jiacheng Yang, Xinyi Shang, Junlong Gao, Yiqun Zhang, <a href="https://jasonyanglu.github.io/">Yang Lu</a>.
+        </div>
+        <div>
+          <span class="tag">CVPR 2026</span> /
+          <a class="tag" href="https://openaccess.thecvf.com/content/CVPR2026/papers/Hou_Fine-Tuning_Impairs_the_Balancedness_of_Foundation_Models_in_Long-tailed_Personalized_CVPR_2026_paper.pdf">Paper</a> /
+          <a class="tag" href="https://openaccess.thecvf.com/content/CVPR2026/html/Hou_Fine-Tuning_Impairs_the_Balancedness_of_Foundation_Models_in_Long-tailed_Personalized_CVPR_2026_paper.html">Page</a> /
+          <a class="tag" href="https://github.com/shihaohou/FedPuReL">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <a href="image/papers/pdd.png">
+        <img src="image/papers/pdd.png" alt="Accuracy versus effective training epochs for Progressive Data Dropout." width="1330" height="926">
+      </a>
+      <div>
+        <div class="title">Progressive Data Dropout: An Embarrassingly Simple Approach to Train Faster</div>
+        <div class="authors">
+          Shriram M S<sup title="Equal contribution">*</sup>, Xinyue Hao<sup title="Equal contribution">*</sup>, <span class="me">Shihao Hou</span>, <a href="https://jasonyanglu.github.io/">Yang Lu</a>, Laura Sevilla-Lara, Anurag Arnab, Shreyank N Gowda.
+        </div>
+        <div>
+          <span class="tag">NeurIPS 2025</span> /
+          <a class="tag" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/ed2dad593d87ca474a636cba610a29d3-Paper-Conference.pdf">Paper</a> /
+          <a class="tag" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/ed2dad593d87ca474a636cba610a29d3-Abstract-Conference.html">Page</a> /
+          <a class="tag" href="https://github.com/bazyagami/LearningWithRevision">Code</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========== 荣誉 ========== -->
+  <h2>Honors</h2>
+  <ul>
+    <li>China National Scholarship (Top 0.2%, the highest-level scholarship established by the central government), 2026.</li>
+    <li>Outstanding Student of Shandong Province (Top 0.1%).</li>
+    <li>Outstanding Graduate of Shandong Province (Top 5%).</li>
+  </ul>
+
+  <!-- ========== 经历 ========== -->
+  <h2>Experiences</h2>
+  <ul>
+    <li>Research Intern, Kuaishou Technology, 2026</li>
+  </ul>
+
+  <!-- ========== 可选：其他（去掉注释符号即可显示） ==========
+  <h2>Misc</h2>
+  <ul>
+    <li><strong>Reviewer:</strong> Conference A 2026, Journal B</li>
+    <li><strong>Teaching Assistant:</strong> Course Name</li>
+    <li><strong>Invited Talks:</strong> Seminar Name, 2026</li>
+  </ul>
+  -->
+
+</main>
+</body>
+</html>
